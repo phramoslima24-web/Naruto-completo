@@ -32,7 +32,7 @@ public final class MangekyouModule {
         modBus.addListener(ModEntities::onAttributes);
         modBus.addListener(MangekyouModule::hideConflictingItems);
 
-        MinecraftForge.EVENT_BUS.register(AbilityScheduler.class);
+        MinecraftForge.EVENT_BUS.register(AbilityScheduler.class);\n        MinecraftForge.EVENT_BUS.register(AmaterasuController.class);
         MinecraftForge.EVENT_BUS.register(TimeStopHandler.class);
         MinecraftForge.EVENT_BUS.register(RewindHandler.class);
         MinecraftForge.EVENT_BUS.register(Implants.class);

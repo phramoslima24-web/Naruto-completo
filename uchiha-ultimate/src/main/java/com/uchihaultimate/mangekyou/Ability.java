@@ -4,7 +4,7 @@ import net.minecraft.network.chat.Component;
 
 /** Jutsus extras. O Susanoo continua sendo o do proprio mod Narutoto. */
 public enum Ability {
-    NOVO_AMATERASU("novo_amaterasu", 160, 0, Eye.ANY),
+    NOVO_AMATERASU("novo_amaterasu", 0, 0, Eye.ANY),
     KOTOAMATSUKAMI("kotoamatsukami", 3600, 0, Eye.ANY),
     TSUKUYOMI("tsukuyomi", 800, 0, Eye.ANY),
     REWIND("rewind", 200, 0, Eye.LEFT),

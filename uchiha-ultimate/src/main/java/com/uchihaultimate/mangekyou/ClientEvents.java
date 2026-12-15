@@ -25,12 +25,14 @@ public final class ClientEvents {
     private static final int BTN_W = 150, BTN_H = 20, GAP = 22;
     private static KeyMapping releaseKey;
     private static boolean keyTried;
-    private static boolean wasDown;
+    private static boolean wasDown;\n    private static boolean amaterasuKeyWasDown;
 
     private static final KeyMapping USE_KEY = new KeyMapping("key." + MangekyouModule.MODID + ".use",
             InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_G, "key.categories." + MangekyouModule.MODID);
     private static final KeyMapping CYCLE_KEY = new KeyMapping("key." + MangekyouModule.MODID + ".cycle",
             InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_H, "key.categories." + MangekyouModule.MODID);
+    private static final KeyMapping AMATERASU_KEY = new KeyMapping("key." + MangekyouModule.MODID + ".amaterasu_fire",
+            InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_R, "key.categories." + MangekyouModule.MODID);
 
     public static void register() {
         MinecraftForge.EVENT_BUS.register(ClientEvents.class);
@@ -42,6 +44,7 @@ public final class ClientEvents {
     public static void onRegisterKeys(RegisterKeyMappingsEvent e) {
         e.register(USE_KEY);
         e.register(CYCLE_KEY);
+        e.register(AMATERASU_KEY);
     }
 
     public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers e) {
@@ -273,6 +276,12 @@ public final class ClientEvents {
         ClientState.self = mc.player.getUUID();
         while (USE_KEY.consumeClick()) Net.CH.sendToServer(new UseJutsuPacket(UseJutsuPacket.OWN_USE));
         while (CYCLE_KEY.consumeClick()) Net.CH.sendToServer(new UseJutsuPacket(UseJutsuPacket.OWN_CYCLE));
+        boolean amaterasuDown = AMATERASU_KEY.isDown() && mc.screen == null;
+        if (amaterasuDown != amaterasuKeyWasDown) {
+            Net.CH.sendToServer(new UseJutsuPacket(amaterasuDown
+                    ? UseJutsuPacket.AMATERASU_FIRE_ON : UseJutsuPacket.AMATERASU_FIRE_OFF));
+            amaterasuKeyWasDown = amaterasuDown;
+        }
         KeyMapping km = findKey();
         if (km == null) return;
         boolean down = km.isDown();

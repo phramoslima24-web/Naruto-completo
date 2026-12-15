@@ -11,9 +11,11 @@ import net.minecraftforge.network.NetworkEvent;
  * 0 = soltou a tecla de jutsu do Narutoto (usa so se o jutsu selecionado for do addon)
  * 1 = tecla propria "usar" (usa o jutsu selecionado do addon ou, se nao houver, o escolhido pela tecla "trocar")
  * 2 = tecla propria "trocar jutsu do implante"
+ * 3 = comecar a emitir Amaterasu enquanto R estiver pressionada
+ * 4 = parar a emissao ao soltar R
  */
 public class UseJutsuPacket {
-    public static final int MOD_KEY = 0, OWN_USE = 1, OWN_CYCLE = 2;
+    public static final int MOD_KEY = 0, OWN_USE = 1, OWN_CYCLE = 2, AMATERASU_FIRE_ON = 3, AMATERASU_FIRE_OFF = 4;
     private final int type;
 
     public UseJutsuPacket(int type) {
@@ -41,6 +43,8 @@ public class UseJutsuPacket {
                 }
                 case OWN_USE -> Implants.useOwn(sp);
                 case OWN_CYCLE -> Implants.cycle(sp);
+                case AMATERASU_FIRE_ON -> AmaterasuController.setFiring(sp, true);
+                case AMATERASU_FIRE_OFF -> AmaterasuController.setFiring(sp, false);
                 default -> { }
             }
         });

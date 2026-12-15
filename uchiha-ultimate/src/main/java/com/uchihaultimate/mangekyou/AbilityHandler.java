@@ -108,26 +108,13 @@ public final class AbilityHandler {
 
     // ---------------------------------------------------------- Novo Amaterasu
     private static boolean novoAmaterasu(ServerPlayer p) {
-        ServerLevel lv = (ServerLevel) p.level();
-        LivingEntity target = Targeting.livingInSight(p, 48.0D);
-        if (target != null) {
-            AbilityScheduler.BURNING.put(target.getUUID(),
-                    new AbilityScheduler.Timed(lv.dimension(), lv.getGameTime() + 400)); // 20 s seguindo o alvo
-            target.setSecondsOnFire(10);
-            BlackFire.placeAround(lv, target.blockPosition(), 1);
-            lv.playSound(null, target.blockPosition(), SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 1.0F, 0.5F);
-            return true;
+        boolean wasActive = AmaterasuController.isActive(p);
+        boolean changed = AmaterasuController.toggle(p);
+        if (changed) {
+            p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.FIRECHARGE_USE,
+                    SoundSource.PLAYERS, 1.0F, wasActive ? 1.2F : 0.5F);
         }
-        HitResult hr = p.pick(48.0D, 1.0F, false);
-        if (hr instanceof BlockHitResult bhr && hr.getType() == HitResult.Type.BLOCK) {
-            BlockPos pos = bhr.getBlockPos().relative(bhr.getDirection());
-            if (BlackFire.placeAround(lv, pos, 2) > 0) {
-                lv.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 1.0F, 0.5F);
-                return true;
-            }
-        }
-        msg(p, "no_target");
-        return false;
+        return changed;
     }
 
     // --------------------------------------------------------- Kotoamatsukami
