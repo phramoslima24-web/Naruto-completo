@@ -25,7 +25,8 @@ public final class ClientEvents {
     private static final int BTN_W = 150, BTN_H = 20, GAP = 22;
     private static KeyMapping releaseKey;
     private static boolean keyTried;
-    private static boolean wasDown;\n    private static boolean amaterasuKeyWasDown;
+    private static boolean wasDown;
+    private static boolean amaterasuKeyWasDown;
 
     private static final KeyMapping USE_KEY = new KeyMapping("key." + MangekyouModule.MODID + ".use",
             InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_G, "key.categories." + MangekyouModule.MODID);
