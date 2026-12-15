@@ -1,3 +1,4 @@
+
 package com.narutotoaddon.clanexpansion.world;
 
 import com.narutotoaddon.clanexpansion.clan.Clan;
@@ -5,6 +6,7 @@ import com.narutotoaddon.clanexpansion.npc.NpcRole;
 import com.narutotoaddon.clanexpansion.npc.NpcSpawner;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
@@ -91,6 +93,7 @@ public final class DistrictBuilder {
         house(level, r, pal, 1, 10, 6, 6, 4, 1);
         house(level, r, pal, 23, 2, 6, 6, 4, 2);
         house(level, r, pal, 23, 10, 6, 6, 4, 2);
+
         // residencia do anciao, salao de missoes e residencia do lider
         house(level, r, pal, 1, 19, 8, 7, 5, 0);
         house(level, r, pal, 22, 19, 7, 7, 5, 0);
@@ -163,10 +166,12 @@ public final class DistrictBuilder {
     private static void house(ServerLevel level, DistrictRecord r, Palette pal, int x0, int z0, int w, int d, int h, int doorSide) {
         int x1 = x0 + w - 1;
         int z1 = z0 + d - 1;
+
         // piso
         for (int x = x0; x <= x1; x++) {
             for (int z = z0; z <= z1; z++) set(level, r, x, 0, z, pal.floor());
         }
+
         // paredes (colunas de canto em tronco) e interior vazio
         for (int x = x0; x <= x1; x++) {
             for (int z = z0; z <= z1; z++) {
@@ -179,6 +184,7 @@ public final class DistrictBuilder {
                 }
             }
         }
+
         // janelas
         int mx = x0 + w / 2;
         int mz = z0 + d / 2;
@@ -186,25 +192,30 @@ public final class DistrictBuilder {
         set(level, r, mx, 2, z1, Blocks.GLASS);
         if (doorSide != 2) set(level, r, x0, 2, mz, Blocks.GLASS);
         if (doorSide != 1) set(level, r, x1, 2, mz, Blocks.GLASS);
-        // telhado em degraus (camadas cheias, cada uma menor que a anterior)
+
+        // telhado em degraus
         for (int k = 0; k < 5; k++) {
             int ax0 = x0 - 1 + k;
             int ax1 = x1 + 1 - k;
             int az0 = z0 - 1 + k;
             int az1 = z1 + 1 - k;
             if (ax0 > ax1 || az0 > az1) break;
+
             for (int x = ax0; x <= ax1; x++) {
                 for (int z = az0; z <= az1; z++) set(level, r, x, h + 1 + k, z, pal.roof());
             }
         }
+
         // iluminacao e mobilia
         set(level, r, x0 + 1, 1, z0 + 1, Blocks.TORCH);
         set(level, r, x1 - 1, 1, z1 - 1, Blocks.TORCH);
         set(level, r, x1 - 1, 1, z0 + 1, Blocks.CRAFTING_TABLE);
+
         // porta
         int dx;
         int dz;
         Direction facing;
+
         switch (doorSide) {
             case 1 -> {
                 dx = x1;
@@ -222,10 +233,15 @@ public final class DistrictBuilder {
                 facing = Direction.NORTH;
             }
         }
-        BlockState lower = pal.door().defaultBlockState().setValue(DoorBlock.FACING, facing).setValue(DoorBlock.HALF, DoubleBlockHalf.LOWER);
+
+        BlockState lower = pal.door().defaultBlockState()
+                .setValue(DoorBlock.FACING, facing)
+                .setValue(DoorBlock.HALF, DoubleBlockHalf.LOWER);
         BlockState upper = lower.setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER);
+
         set(level, r, dx, 1, dz, lower);
         set(level, r, dx, 2, dz, upper);
+
         // tapete de entrada na cor do cla
         if (doorSide == 0) set(level, r, dx, 0, dz - 1, pal.accent());
         else if (doorSide == 1) set(level, r, dx + 1, 0, dz, pal.accent());
@@ -233,21 +249,31 @@ public final class DistrictBuilder {
     }
 
     private static boolean hasLabels(ServerLevel level, DistrictRecord r) {
-        return !level.getEntitiesOfClass(ArmorStand.class, r.bounds(), a -> a.getTags().contains("narutoto_clanexpansion_label")).isEmpty();
+        return !level.getEntitiesOfClass(
+                ArmorStand.class,
+                r.bounds(),
+                a -> a.getTags().contains("narutoto_clanexpansion_label")
+        ).isEmpty();
     }
 
     private static void label(ServerLevel level, DistrictRecord r, int lx, double ly, double lz, Component name) {
         ArmorStand stand = EntityType.ARMOR_STAND.create(level);
         if (stand == null) return;
+
+        // Configura o Armor Stand como pequeno usando dados NBT.
+        CompoundTag tag = new CompoundTag();
+        tag.putBoolean("Small", true);
+        stand.load(tag);
+
         BlockPos base = r.local(lx, 0, 0);
         stand.moveTo(base.getX() + 0.5, r.groundY + ly, r.originZ + lz, 0.0F, 0.0F);
         stand.setInvisible(true);
         stand.setNoGravity(true);
         stand.setInvulnerable(true);
-        stand.setSmall(true);
         stand.setCustomName(name);
         stand.setCustomNameVisible(true);
         stand.addTag("narutoto_clanexpansion_label");
+
         level.addFreshEntity(stand);
     }
 
@@ -257,7 +283,7 @@ public final class DistrictBuilder {
         for (int i = 0; i < 12; i++) {
             int x = 7 + level.getRandom().nextInt(16);
             int z = 1 + level.getRandom().nextInt(16);
-            if (x >= 18 && x <= 22 && z >= 4 && z <= 8) continue; // poco
+            if (x >= 18 && x <= 22 && z >= 4 && z <= 8) continue;
             return r.local(x, 1, z);
         }
         return r.local(15, 1, 8);
@@ -265,13 +291,18 @@ public final class DistrictBuilder {
 
     private static void spawnInitial(ServerLevel level, DistrictRecord r) {
         // idempotente: se ja ha NPCs do cla no bairro, a populacao inicial nao e repetida
-        if (!level.getEntitiesOfClass(com.narutotoaddon.clanexpansion.npc.ClanNpcEntity.class, r.bounds().inflate(12.0),
-                n -> n.getClan() == r.clan).isEmpty()) return;
+        if (!level.getEntitiesOfClass(
+                com.narutotoaddon.clanexpansion.npc.ClanNpcEntity.class,
+                r.bounds().inflate(12.0),
+                n -> n.getClan() == r.clan
+        ).isEmpty()) return;
+
         BlockPos home = r.center();
         NpcSpawner.spawn(level, r.clan, NpcRole.LEADER, r.local(15, 1, 24), home);
         NpcSpawner.spawn(level, r.clan, NpcRole.ELDER, r.local(4, 1, 22), home);
         NpcSpawner.spawn(level, r.clan, NpcRole.MISSION_GIVER, r.local(25, 1, 22), home);
         NpcSpawner.spawn(level, r.clan, NpcRole.TRAINER, r.local(11, 1, 8), home);
+
         for (int i = 0; i < 4; i++) NpcSpawner.spawn(level, r.clan, NpcRole.JOUNIN, streetPoint(level, r), home);
         for (int i = 0; i < 6; i++) NpcSpawner.spawn(level, r.clan, NpcRole.CHUNIN, streetPoint(level, r), home);
         for (int i = 0; i < 8; i++) NpcSpawner.spawn(level, r.clan, NpcRole.GENIN, streetPoint(level, r), home);
