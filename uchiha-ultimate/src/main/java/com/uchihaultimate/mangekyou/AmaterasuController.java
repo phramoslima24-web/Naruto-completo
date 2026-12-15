@@ -16,7 +16,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 /**
  * Estado persistente do Novo Amaterasu.
  * A ativacao drena chakra continuamente; enquanto R fica pressionada,
- * as chamas negras se espalham ao redor do ponto mirado, sem formar um rastro.
+ * coloca uma única chama negra por disparo exatamente no ponto mirado, sem área quadrada nem rastro.
  */
 public final class AmaterasuController {
     private static final String ACTIVE = "uu_amaterasu_active";
@@ -59,7 +59,7 @@ public final class AmaterasuController {
         player.getPersistentData().putBoolean(FIRING, firing);
     }
 
-    /** A cada poucos ticks enquanto R estiver segurada, espalha fogo numa pequena área no ponto mirado. */
+    /** Enquanto R estiver segurada, coloca um único bloco de fogo no ponto mirado a cada intervalo. */
     private static void fireAtLook(ServerPlayer player) {
         if (!isActive(player)) return;
 
@@ -81,13 +81,13 @@ public final class AmaterasuController {
             return;
         }
 
-        // O fogo se espalha ao redor do ponto mirado, não forma uma linha entre o jogador e o alvo.
-        int placed = BlackFire.placeAround(level, firePos, 1);
+        // Exatamente um bloco por disparo: sem quadrado, área ou linha de fogo.
+        boolean placed = BlackFire.place(level, firePos);
         Vec3 point = Vec3.atCenterOf(firePos);
         level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME,
                 point.x, point.y, point.z, 14, 0.55, 0.35, 0.55, 0.015);
-        if (placed == 0) {
-            player.displayClientMessage(Component.literal("Nao foi possivel colocar fogo nesse ponto."), true);
+        if (!placed) {
+            player.displayClientMessage(Component.literal("Nao foi possivel colocar fogo nesse bloco."), true);
         }
     }
 
@@ -100,7 +100,7 @@ public final class AmaterasuController {
             return;
         }
 
-        // Enquanto R estiver segurada, espalha fogo continuamente somente no ponto atualmente mirado.
+        // Enquanto R estiver segurada, coloca um único bloco no ponto atualmente mirado a cada 4 ticks.
         if (player.getPersistentData().getBoolean(FIRING) && player.tickCount % 4 == 0) {
             fireAtLook(player);
         }
