@@ -100,8 +100,8 @@ public final class AmaterasuController {
             return;
         }
 
-        // Enquanto R estiver segurada, coloca um único bloco no ponto atualmente mirado a cada 4 ticks.
-        if (player.getPersistentData().getBoolean(FIRING) && player.tickCount % 4 == 0) {
+        // Sem intervalo artificial: um único bloco por tick enquanto R estiver segurada.
+        if (player.getPersistentData().getBoolean(FIRING)) {
             fireAtLook(player);
         }
 
