@@ -1,0 +1,43 @@
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '[6.0.16,6.2)'
+}
+
+group = 'br.nwar'
+version = '1.1.0'
+
+base { archivesName = 'ninjawars-1.20.1' }
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: 'official', version: minecraft_version
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+tasks.named('jar', Jar) {
+    manifest {
+        attributes('Specification-Title': 'nwar', 'Specification-Version': '1',
+                'Implementation-Title': 'nwar', 'Implementation-Version': project.version)
+    }
+    finalizedBy 'reobfJar'
+}
+
+// Testes de logica da Parte 8 (fora de src/, em test/), rodados pelo "check".
+tasks.register('coreTestCompile', JavaCompile) {
+    source = fileTree('test')
+    classpath = sourceSets.main.output + sourceSets.main.compileClasspath
+    destinationDirectory = layout.buildDirectory.dir('coreTest')
+    dependsOn 'classes'
+}
+tasks.register('coreTest', JavaExec) {
+    dependsOn 'coreTestCompile'
+    classpath = files(layout.buildDirectory.dir('coreTest')) + sourceSets.main.output
+    mainClass = 'AllTests'
+}
+tasks.named('check') { dependsOn 'coreTest' }

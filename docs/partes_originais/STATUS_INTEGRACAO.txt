@@ -1,0 +1,38 @@
+Uchiha Ultimate — etapa de unificacao e progressao
+
+Concluido nesta etapa:
+- mods.toml declara apenas uchiha_ultimate.
+- Um unico @Mod principal inicializa os modulos integrados.
+- Namespaces de assets, data e registros foram migrados para uchiha_ultimate.
+- Sorteio de cinco Mangekyous, sem repeticao apos recuperar a visao com Sharingan comum.
+- Colecao persistente de Mangekyous e comando /dojutsus.
+- Condicao EMS: Itachi sorteado exige dois olhos Madara; qualquer outro sorteio exige dois olhos Itachi.
+- Kamui para qualquer EMS, sem exigir dono Obito.
+- Cinco Mangekyous coletados liberam o Rinne Sharingan vermelho, item e poderes Rinne ja existentes.
+
+Validacao:
+- mods.toml analisado: um unico mod ID.
+- 69 arquivos JSON analisados: nenhum JSON invalido.
+- Nao compilado: ambiente sem Gradle e sem gradlew. GitHub Actions deve executar o build.
+- Backup de mundos antigos e obrigatorio para primeiro teste: namespaces de registros foram alterados e a migracao automatica de saves ainda nao foi implementada.
+
+
+PENDENCIAS SOLICITADAS — IMPLEMENTACAO E VALIDACAO IN-GAME
+- Kamui/EMS: os mixins unificados cobrem transferencia, transferencia 2, intangibilidade e clique; validar cada entrada com EMS de qualquer origem. A regra em memoria de KamuiRules ainda depende de sincronizacao do estado EMS pelo fluxo de progressao.
+- Rinne Sharingan: registro/item e liberacao central estao implementados em MangekyouBridge; validar textura vermelha, item no inventario e bloqueio de tecnicas antes/depois do desbloqueio.
+- Colecao /dojutsus: a colecao persistente e a uniao de habilidades de todos os implantes estao implementadas em Implants/EyeSet; validar troca do olho ativo e uso de cada habilidade apos relogin e morte.
+- Susanoo: manter CharacterSusanoo, SusanooManager, geometria, estagios e habilidades existentes; validar os tres tipos e todos os estagios no jogo.
+- NPC Obito: entidade, registro, spawn egg, renderer/modelo, atributos e ServerBossEvent estao presentes; validar spawn, textura/modelo, barra e IA no jogo.
+- Novo sorteio apos recuperar a visao: MangekyouBridge.onInstalled redefine mangekyouRolled e limpa mangekyouOrigin quando o olho instalado e Sharingan comum, guardando o resultado anterior para impedir repeticao imediata. Confirmar que o caminho de transplante chama onInstalled.
+- Interface de transplantes: EyeTransplantScreen agora apresenta os dois lados, tipo, origem, nivel de evolucao, estado de visao, historico de olhos e colecao de Mangekyous. Validar legibilidade em resolucoes menores.
+
+MATRIZ DE TESTE MANUAL OBRIGATORIA
+1. Desbloquear EMS com cada origem elegivel; testar separadamente Kamui intangivel, transferencia parcial, transferencia total e clique/ativacao.
+2. Coletar os cinco Mangekyous; verificar que o Rinne Sharingan vermelho e concedido uma vez e que as tecnicas Rinne nao funcionam antes do desbloqueio.
+3. Aprender habilidades de pelo menos dois olhos; alternar o olho ativo, executar habilidades de ambos e repetir apos sair/entrar e morrer.
+4. Invocar Susanoo de Madara, Itachi e Shisui; conferir aparencia, estagios, ataques e retorno ao trocar o olho ativo.
+5. Invocar o NPC Obito pelo ovo; conferir modelo, animacao, vida/barra de chefe, combate e persistencia apos afastar-se.
+6. Cegar-se por Izanagi/Izanami, instalar Sharingan comum e despertar novamente; o novo sorteio nao pode repetir o Mangekyou anterior.
+7. Abrir a interface de transplante com olhos diferentes nos dois lados; conferir origem, tipo, visao, evolucao e historico.
+
+Observacao: estes itens sao implementacao/documentacao para teste; nenhum comportamento visual ou de combate pode ser declarado validado sem executar o mod dentro do Minecraft com as dependencias originais.

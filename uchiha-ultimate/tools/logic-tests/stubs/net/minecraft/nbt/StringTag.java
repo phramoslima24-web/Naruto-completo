@@ -1,0 +1,1 @@
+package net.minecraft.nbt; public class StringTag implements Tag { public final String v; StringTag(String v){this.v=v;} @Override public String toString(){return v;} public static StringTag valueOf(String s){return new StringTag(s);} }

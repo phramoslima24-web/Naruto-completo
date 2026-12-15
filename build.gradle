@@ -1,0 +1,12 @@
+// Projeto raiz: apenas agrega os quatro mods. A configuracao de cada mod esta no build.gradle do seu modulo.
+// Compilar tudo:  gradle --no-daemon clean build --stacktrace
+// JARs finais:    <modulo>/build/libs/*.jar
+
+tasks.register('collectJars', Copy) {
+    description = 'Copia os JARs finais dos quatro mods para build/libs'
+    group = 'build'
+    dependsOn subprojects.collect { ":${it.name}:build" }
+    from subprojects.collect { it.layout.buildDirectory.dir('libs') }
+    into layout.buildDirectory.dir('libs')
+    include '*.jar'
+}

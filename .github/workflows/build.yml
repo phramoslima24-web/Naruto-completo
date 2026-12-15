@@ -1,0 +1,50 @@
+name: Build NarutoTo integrado
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
+
+      # ---- verificadores que nao precisam do Minecraft ----
+      - name: Testes de logica dos olhos (uchiha-ultimate)
+        run: bash uchiha-ultimate/tools/logic-tests/run.sh
+
+      - name: Verificar JAR do Narutoto
+        run: test -f libs/narutoto-0_4_1-forge.jar || { echo "::error::Falta libs/narutoto-0_4_1-forge.jar"; exit 1; }
+
+      # ---- compilacao real (unica prova de que compila) ----
+      - name: Compilar os quatro mods
+        run: gradle --no-daemon clean build --stacktrace
+
+      - name: Listar JARs gerados
+        run: ls -l */build/libs/*.jar
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: narutoto-integrado-jars
+          path: |
+            uchiha-ultimate/build/libs/*.jar
+            clan-expansion/build/libs/*.jar
+            ninja-wars/build/libs/*.jar
+            narutoto-ui/build/libs/*.jar
+          if-no-files-found: error

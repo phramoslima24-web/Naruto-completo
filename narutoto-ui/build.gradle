@@ -1,0 +1,30 @@
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '[6.0.16,6.2)'
+}
+
+group = 'br.narutoui'
+version = '1.0.2'
+
+base { archivesName = 'narutoto-ui' }
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: 'official', version: minecraft_version
+}
+
+// Sem dependencias dos outros mods: eles sao lidos por reflexao em tempo de execucao (ver Reflect).
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+tasks.named('jar', Jar) {
+    manifest {
+        attributes('Specification-Title': 'narutoto_ui', 'Specification-Version': '1',
+                'Implementation-Title': 'narutoto_ui', 'Implementation-Version': project.version)
+    }
+    finalizedBy 'reobfJar'
+}

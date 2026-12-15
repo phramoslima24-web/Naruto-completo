@@ -1,0 +1,39 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="narutoto_clanexpansion"
+version="1.1.0"
+displayName="NarutoTo - Clan Expansion"
+description='''
+Addon independente para o NarutoTo 0.4.1. Adiciona bairros dos clas Uchiha, Uzumaki, Hyuga e Nara proximos a Konoha, NPCs com hierarquia, lideres, reputacao, missoes de cla, tecnicas exclusivas, eventos e conquistas.
+'''
+
+[[dependencies.narutoto_clanexpansion]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.narutoto_clanexpansion]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1]"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.narutoto_clanexpansion]]
+    modId="narutoto"
+    mandatory=true
+    versionRange="[0.4.1,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.narutoto_clanexpansion]]
+    modId="geckolib"
+    mandatory=false
+    versionRange="[4.2,)"
+    ordering="NONE"
+    side="BOTH"

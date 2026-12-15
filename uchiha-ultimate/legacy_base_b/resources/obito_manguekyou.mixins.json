@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "br.com.obitomanguekyou.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "KamuiIntangibleMixin",
+    "KamuiRightClickMixin",
+    "KamuiTransferMixin",
+    "KamuiTransfer2Mixin",
+    "KamuiUserMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

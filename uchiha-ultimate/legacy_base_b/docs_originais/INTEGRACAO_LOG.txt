@@ -1,0 +1,86 @@
+ADDED six-caminhos-pain-main/java/dev/rinneganpaths/PathEvents.java
+ADDED six-caminhos-pain-main/java/dev/rinneganpaths/Abilities.java
+ADDED six-caminhos-pain-main/java/dev/rinneganpaths/ClientEvents.java
+ADDED six-caminhos-pain-main/java/dev/rinneganpaths/Net.java
+ADDED six-caminhos-pain-main/java/dev/rinneganpaths/RinneganPaths.java
+ADDED six-caminhos-pain-main/java/dev/rinneganpaths/Chakra.java
+ADDED six-caminhos-pain-main/java/dev/rinneganpaths/DeathLedger.java
+ADDED six-caminhos-pain-main/resources/assets/rinnegan_paths/lang/en_us.json
+ADDED six-caminhos-pain-main/resources/assets/rinnegan_paths/lang/pt_br.json
+ADDED six-caminhos-pain-main/resources/assets/rinnegan_paths/textures/entity/paths/ningendo_human.png
+ADDED six-caminhos-pain-main/resources/assets/rinnegan_paths/textures/entity/paths/shurado_asura.png
+ADDED six-caminhos-pain-main/resources/assets/rinnegan_paths/textures/entity/paths/gakido_preta.png
+ADDED six-caminhos-pain-main/resources/assets/rinnegan_paths/textures/entity/paths/skin_reference_sheet.png
+ADDED six-caminhos-pain-main/resources/assets/rinnegan_paths/textures/entity/paths/jigokudo_naraka.png
+ADDED kamui-novo-poder-main/java/com/kamuiprison/KamuiPrisonMod.java
+ADDED kamui-novo-poder-main/java/com/kamuiprison/compat/NarutoAssets.java
+ADDED kamui-novo-poder-main/java/com/kamuiprison/compat/NarutoBridge.java
+ADDED kamui-novo-poder-main/java/com/kamuiprison/compat/ObitoUnlockedCompat.java
+ADDED kamui-novo-poder-main/java/com/kamuiprison/compat/MangekyouAddonCompat.java
+ADDED kamui-novo-poder-main/java/com/kamuiprison/jutsu/KamuiPrisonJutsu.java
+ADDED kamui-novo-poder-main/java/com/kamuiprison/config/PrisonConfig.java
+ADDED kamui-novo-poder-main/java/com/kamuiprison/events/CommonEvents.java
+ADDED kamui-novo-poder-main/java/com/kamuiprison/prison/ServerTasks.java
+ADDED kamui-novo-poder-main/java/com/kamuiprison/prison/Prisoner.java
+ADDED kamui-novo-poder-main/java/com/kamuiprison/prison/PrisonCell.java
+ADDED kamui-novo-poder-main/java/com/kamuiprison/prison/PrisonManager.java
+ADDED kamui-novo-poder-main/java/com/kamuiprison/prison/PrisonData.java
+ADDED kamui-novo-poder-main/java/com/kamuiprison/client/KamuiPrisonScreen.java
+ADDED kamui-novo-poder-main/java/com/kamuiprison/client/ClientPacketHandler.java
+ADDED kamui-novo-poder-main/java/com/kamuiprison/client/ClientEvents.java
+ADDED kamui-novo-poder-main/java/com/kamuiprison/command/PrisonCommand.java
+ADDED kamui-novo-poder-main/java/com/kamuiprison/network/UsePacket.java
+ADDED kamui-novo-poder-main/java/com/kamuiprison/network/ReleasePacket.java
+ADDED kamui-novo-poder-main/java/com/kamuiprison/network/OpenPrisonPacket.java
+ADDED kamui-novo-poder-main/java/com/kamuiprison/network/PrisonerView.java
+ADDED kamui-novo-poder-main/java/com/kamuiprison/network/LearnPacket.java
+ADDED kamui-novo-poder-main/java/com/kamuiprison/network/ModNetwork.java
+ADDED kamui-novo-poder-main/java/com/kamuiprison/network/SwitchModePacket.java
+ADDED kamui-novo-poder-main/resources/data/kamuiprison/dimension_type/prison.json
+ADDED kamui-novo-poder-main/resources/data/kamuiprison/dimension/prison.json
+ADDED kamui-novo-poder-main/resources/assets/kamuiprison/lang/en_us.json
+ADDED kamui-novo-poder-main/resources/assets/kamuiprison/lang/pt_br.json
+ADDED uchiha-hyuga-main/java/com/uchihahyuga/evolution/ClientState.java
+ADDED uchiha-hyuga-main/java/com/uchihahyuga/evolution/RinneCompat.java
+ADDED uchiha-hyuga-main/java/com/uchihahyuga/evolution/EyeEvolution.java
+ADDED uchiha-hyuga-main/java/com/uchihahyuga/evolution/Net.java
+ADDED uchiha-hyuga-main/java/com/uchihahyuga/evolution/UheMod.java
+ADDED uchiha-hyuga-main/java/com/uchihahyuga/evolution/ServerEvents.java
+ADDED uchiha-hyuga-main/java/com/uchihahyuga/evolution/Compat.java
+ADDED uchiha-hyuga-main/java/com/uchihahyuga/evolution/client/EyeLayers.java
+ADDED uchiha-hyuga-main/java/com/uchihahyuga/evolution/client/CombinedEyesLayer.java
+ADDED uchiha-hyuga-main/java/com/uchihahyuga/evolution/client/SuppressLayer.java
+ADDED uchiha-hyuga-main/java/com/uchihahyuga/evolution/client/ClientEvents.java
+ADDED uchiha-hyuga-main/java/com/uchihahyuga/evolution/client/ClientModEvents.java
+ADDED uchiha-hyuga-main/resources/assets/uchiha_hyuga_evolution/lang/en_us.json
+ADDED uchiha-hyuga-main/resources/assets/uchiha_hyuga_evolution/lang/pt_br.json
+ADDED obito-manguekyou-main/java/br/com/obitomanguekyou/Narutoto.java
+ADDED obito-manguekyou-main/java/br/com/obitomanguekyou/ObitoRules.java
+ADDED obito-manguekyou-main/java/br/com/obitomanguekyou/ExtraBridge.java
+ADDED obito-manguekyou-main/java/br/com/obitomanguekyou/ObitoData.java
+ADDED obito-manguekyou-main/java/br/com/obitomanguekyou/ObitoLottery.java
+ADDED obito-manguekyou-main/java/br/com/obitomanguekyou/ObitoEvents.java
+ADDED obito-manguekyou-main/java/br/com/obitomanguekyou/ObitoManguekyou.java
+ADDED obito-manguekyou-main/java/br/com/obitomanguekyou/mixin/KamuiTransfer2Mixin.java
+ADDED obito-manguekyou-main/java/br/com/obitomanguekyou/mixin/KamuiIntangibleMixin.java
+ADDED obito-manguekyou-main/java/br/com/obitomanguekyou/mixin/KamuiTransferMixin.java
+ADDED obito-manguekyou-main/java/br/com/obitomanguekyou/mixin/KamuiRightClickMixin.java
+ADDED obito-manguekyou-main/java/br/com/obitomanguekyou/mixin/KamuiUserMixin.java
+ADDED obito-manguekyou-main/resources/obito_manguekyou.mixins.json
+ADDED obito-manguekyou-main/resources/assets/obito_manguekyou/lang/en_us.json
+ADDED obito-manguekyou-main/resources/assets/obito_manguekyou/lang/pt_br.json
+
+=== ETAPA 2 — UNIFICACAO DE MOD ID E PROGRESSAO ===
+- mods.toml refeito com um unico modId: uchiha_ultimate.
+- Apenas UchihaUltimate permanece anotado com @Mod; os modulos incorporados sao inicializados pelo construtor principal.
+- MODID/MOD_ID de Edo Tensei, Mangekyou, Kamui Prison, Uchiha-Hyuga, Seis Caminhos e Obito migrados para uchiha_ultimate.
+- Namespaces de assets/data e referencias ResourceLocation migrados para uchiha_ultimate; idiomas consolidados em en_us.json e pt_br.json.
+- Configuracoes COMMON e SERVER separadas para evitar registro duplicado do mesmo tipo no mod unificado.
+- Sorteio central usa cinco donos e evita repetir o resultado anterior apos cura com Sharingan comum.
+- Colecao permanente registrada tanto por transplantes quanto pelo uso direto dos itens de implante; /dojutsus consulta o progresso.
+- EMS atualizado: Itachi sorteado exige os dois olhos de Madara; qualquer outro sorteio exige os dois olhos de Itachi.
+- Kamui liberado para EMS e mantido para o Mangekyou original de Obito; nao fica mais liberado para qualquer implante comum.
+- Colecao dos cinco Mangekyous concede o implante Rinne, o item Rinne Sharingan e textura vermelha, alem dos poderes Rinne ja definidos.
+- Validacao estatica: um modId, uma classe @Mod, 69 JSON validos e sem duplicatas detectadas nos registros ITEMS/BLOCKS/ENTITIES/BLOCK_ENTITIES/TABS.
+- Build nao executado: Gradle e gradlew nao estao disponiveis neste ambiente. GitHub Actions incluído para build Java 17 / Gradle 8.8.
+- Aviso: namespaces antigos de registros foram substituidos; backup dos mundos anteriores e necessario. Migracao automatica de IDs antigos ainda nao foi adicionada.

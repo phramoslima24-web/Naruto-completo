@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": { "type": "forge:any" },
+  "spawners": {
+    "type": "uchiha_ultimate:hiruzen",
+    "weight": 3,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

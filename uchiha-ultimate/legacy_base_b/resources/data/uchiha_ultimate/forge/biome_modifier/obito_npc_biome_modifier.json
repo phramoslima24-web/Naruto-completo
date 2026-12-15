@@ -1,0 +1,5 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": { "type": "forge:any" },
+  "spawners": { "type": "uchiha_ultimate:obito_npc", "weight": 6, "minCount": 1, "maxCount": 1 }
+}

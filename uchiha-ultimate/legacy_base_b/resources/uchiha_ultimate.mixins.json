@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "br.com.uchihaultimate.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "NpcDropMixin",
+    "KamuiIntangibleMixin",
+    "KamuiRightClickMixin",
+    "KamuiTransferMixin",
+    "KamuiTransfer2Mixin",
+    "KamuiUserMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

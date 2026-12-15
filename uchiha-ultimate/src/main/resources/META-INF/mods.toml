@@ -1,0 +1,37 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="uchiha_ultimate"
+version="1.0.0"
+displayName="Uchiha Ultimate"
+description='''Sistema central de olhos do Narutoto: extracao em cadaveres, transplantes (olho esquerdo/direito, origem registrada), evolucao dos Dojutsus e Mangekyou/Susanoo.'''
+
+[[dependencies.uchiha_ultimate]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.uchiha_ultimate]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.uchiha_ultimate]]
+modId="narutoto"
+mandatory=true
+versionRange="[0.4.1,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.uchiha_ultimate]]
+modId="geckolib"
+mandatory=true
+versionRange="[4.2,)"
+ordering="NONE"
+side="BOTH"

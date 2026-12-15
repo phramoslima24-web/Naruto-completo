@@ -1,0 +1,15 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        maven { url = 'https://maven.minecraftforge.net/' }
+        maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
+    }
+}
+
+rootProject.name = 'narutoto-integrado'
+
+// Quatro mods independentes (Parte 10, decisao confirmada). Cada um gera o seu proprio JAR em <modulo>/build/libs/.
+include 'uchiha-ultimate'   // mod id: uchiha_ultimate        (Partes 1 a 6)
+include 'clan-expansion'    // mod id: narutoto_clanexpansion  (Parte 7)
+include 'ninja-wars'        // mod id: nwar                    (Parte 8)
+include 'narutoto-ui'       // mod id: narutoto_ui             (Parte 9)

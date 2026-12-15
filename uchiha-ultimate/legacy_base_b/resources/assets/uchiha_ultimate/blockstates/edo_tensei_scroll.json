@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "uchiha_ultimate:block/edo_tensei_scroll" },
+    "facing=east":  { "model": "uchiha_ultimate:block/edo_tensei_scroll", "y": 90 },
+    "facing=south": { "model": "uchiha_ultimate:block/edo_tensei_scroll", "y": 180 },
+    "facing=west":  { "model": "uchiha_ultimate:block/edo_tensei_scroll", "y": 270 }
+  }
+}

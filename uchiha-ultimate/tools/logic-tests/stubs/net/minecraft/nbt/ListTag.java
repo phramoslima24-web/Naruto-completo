@@ -1,0 +1,1 @@
+package net.minecraft.nbt; import java.util.*; public class ListTag implements Tag { public final List<Tag> l=new ArrayList<>(); public boolean add(Tag t){return l.add(t);} @Override public String toString(){return l.toString();} public int size(){return l.size();} public String getString(int i){return ((StringTag)l.get(i)).v;} }

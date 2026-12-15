@@ -1,0 +1,37 @@
+{
+  "dojutsu": {
+    "sounds": [
+      "narutoto_ui:dojutsu"
+    ]
+  },
+  "susanoo": {
+    "sounds": [
+      "narutoto_ui:susanoo"
+    ]
+  },
+  "kamui": {
+    "sounds": [
+      "narutoto_ui:kamui"
+    ]
+  },
+  "modo": {
+    "sounds": [
+      "narutoto_ui:modo"
+    ]
+  },
+  "edo": {
+    "sounds": [
+      "narutoto_ui:edo"
+    ]
+  },
+  "notificacao": {
+    "sounds": [
+      "narutoto_ui:notificacao"
+    ]
+  },
+  "clique": {
+    "sounds": [
+      "narutoto_ui:clique"
+    ]
+  }
+}

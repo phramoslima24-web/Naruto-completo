@@ -1,0 +1,45 @@
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '[6.0.16,6.2)'
+}
+
+group = 'com.uchihaultimate'
+version = '1.0.0'
+
+base { archivesName = 'uchiha-ultimate' }
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: 'official', version: minecraft_version
+    // META-INF/accesstransformer.cfg e detectado automaticamente pelo ForgeGradle 6.
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+    // O JAR do Narutoto fica em libs/ (raiz) e e usado so para compilar (nao e empacotado).
+    compileOnly files(rootProject.file('libs/narutoto-0_4_1-forge.jar'))
+    // GeckoLib: usado pelos Susanoos/NPC. O Narutoto ja o traz em tempo de execucao.
+    compileOnly fg.deobf("software.bernie.geckolib:geckolib-forge-${minecraft_version}:${geckolib_version}")
+}
+
+tasks.named('jar', Jar).configure {
+    manifest {
+        attributes([
+            'Specification-Title'   : 'uchiha_ultimate',
+            'Specification-Vendor'  : 'Community Addon',
+            'Specification-Version' : '1',
+            'Implementation-Title'  : project.name,
+            'Implementation-Version': project.version
+        ])
+    }
+    // Obrigatorio no ForgeGradle 6: sem isto o JAR sai com nomes de desenvolvimento (mojmap) e nao carrega no jogo.
+    finalizedBy 'reobfJar'
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }

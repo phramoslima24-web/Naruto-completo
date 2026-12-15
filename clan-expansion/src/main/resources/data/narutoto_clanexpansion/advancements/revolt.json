@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:tnt"
+    },
+    "title": {
+      "translate": "advancements.narutoto_clanexpansion.revolt.title"
+    },
+    "description": {
+      "translate": "advancements.narutoto_clanexpansion.revolt.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "narutoto_clanexpansion:clan_leader"
+}

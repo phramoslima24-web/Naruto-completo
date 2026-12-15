@@ -1,0 +1,30 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="nwar"
+version="${file.jarVersion}"
+displayName="NarutoTo: Guerras e Kages"
+description="Kages, diplomacia e guerras entre as vilas do NarutoTo."
+
+[[dependencies.nwar]]
+modId="forge"
+mandatory=true
+versionRange="[47.2.0,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.nwar]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1]"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.nwar]]
+modId="narutoto"
+mandatory=true
+versionRange="[0.4.1,0.5)"
+ordering="AFTER"
+side="BOTH"

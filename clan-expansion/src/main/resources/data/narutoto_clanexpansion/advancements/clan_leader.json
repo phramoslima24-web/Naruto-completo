@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:golden_helmet"
+    },
+    "title": {
+      "translate": "advancements.narutoto_clanexpansion.clan_leader.title"
+    },
+    "description": {
+      "translate": "advancements.narutoto_clanexpansion.clan_leader.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "narutoto_clanexpansion:jonin_rank"
+}
